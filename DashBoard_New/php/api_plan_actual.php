@@ -8,17 +8,40 @@
 switch ($action) {
 
     // ── GET: Plan actual KH+TT theo ngày từ t_plan_actual
-    // SQL: SELECT month,day,sku_db,kh,tt,ng,source FROM t_plan_actual WHERE month=?
+    // TT: đọc TRỰC TIẾP từ t_profile_cut (SUM thật) thay vì cột tt tĩnh —
+    // Hướng B P3-C: không cần sync, luôn là số thật từ DailyReport.
+    // KH vẫn từ t_plan_actual (nhập tay Dashboard).
+    // LEFT JOIN để ngày có KH mà chưa có TT vẫn hiện ra (tt=0).
     case 'get_plan_actual':
         $month = $_GET['month'] ?? date('Y-m');
         $stmt = $db->prepare("
-            SELECT pa.month, pa.day, pa.sku_db,
-                pa.kh, pa.tt, pa.ng, pa.source, pa.updated_at
+            SELECT
+                pa.month, pa.day, pa.sku_db,
+                pa.kh, pa.ng, pa.source, pa.updated_at,
+                COALESCE(tt_live.tt, 0) AS tt
             FROM t_plan_actual pa
-            WHERE pa.month=?
+            LEFT JOIN (
+                SELECT
+                    DATE_FORMAT(d.production_date,'%Y-%m') AS month,
+                    DAY(d.production_date)                 AS day,
+                    p.production_number                    AS sku_db,
+                    SUM(pc.ok_quantity + pc.ng_quantity)   AS tt
+                FROM t_drawing d
+                JOIN m_production_numbers p  ON p.id  = d.production_number_id
+                JOIN t_profile_cut        pc ON pc.drawing_id = d.id
+                WHERE DATE_FORMAT(d.production_date,'%Y-%m') = ?
+                GROUP BY
+                    DATE_FORMAT(d.production_date,'%Y-%m'),
+                    DAY(d.production_date),
+                    p.production_number
+            ) tt_live
+                ON  tt_live.month   = pa.month
+                AND tt_live.day     = pa.day
+                AND tt_live.sku_db  = pa.sku_db
+            WHERE pa.month = ?
             ORDER BY pa.sku_db ASC, pa.day ASC
         ");
-        $stmt->execute([$month]);
+        $stmt->execute([$month, $month]);
         $rows = $stmt->fetchAll();
         foreach ($rows as &$r) {
             $m = applyMap($r['sku_db'], $SKU_MAP);
@@ -71,6 +94,17 @@ switch ($action) {
             $db->prepare("INSERT INTO t_plan_actual (month,day,sku_db,tt,source,updated_by) VALUES (?,?,?,?,'daily_report','daily_report') ON DUPLICATE KEY UPDATE tt=tt+VALUES(tt),source='daily_report',updated_at=CURRENT_TIMESTAMP")->execute([$month,$day,trim($row['sku_db']),$qty_total]);
         }
         echo json_encode(['success'=>true,'message'=>"Saved qty=$qty_total for drawing_id=$drawing_id"]);
+        break;
+
+    // ── POST: Xóa KH tháng — chỉ xóa KH (set kh=0), KHÔNG xóa TT (TT từ DailyReport)
+    case 'delete_month':
+        if ($_SERVER['REQUEST_METHOD']!=='POST'){http_response_code(405);echo json_encode(['success'=>false,'error'=>'POST only']);break;}
+        $body  = json_decode(file_get_contents('php://input'),true);
+        $month = $body['month'] ?? '';
+        if (!$month){http_response_code(400);echo json_encode(['success'=>false,'error'=>'month bắt buộc']);break;}
+        $db->prepare("UPDATE t_plan_actual SET kh=0, updated_at=CURRENT_TIMESTAMP WHERE month=?")
+           ->execute([$month]);
+        echo json_encode(['success'=>true,'message'=>"Đã xóa KH tháng $month"]);
         break;
 
     // ── GET: Washing data theo tháng

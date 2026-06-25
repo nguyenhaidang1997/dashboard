@@ -29,8 +29,13 @@ $action = $_GET['action'] ?? '';
 // ── P3-A: chặn các action GHI DỮ LIỆU nếu chưa đăng nhập ──
 // Đúng triết lý "xem tự do — sửa mới cần login" đã làm ở frontend (dashboard_auth.js).
 // Các action GET (get_*, kpi_summary...) KHÔNG bị chặn — ai cũng xem được.
-// Thêm action ghi mới vào đây nếu sau này có thêm module.
-$writeActions = ['save_worker','add_worker','save_plan','save_qty','import_excel','save_ctsx'];
+//
+// ⚠ save_qty KHÔNG nằm trong danh sách chặn: action này được gọi từ DailyReport
+// (trang nhập liệu công nhân tại Tube_Drawing/DailyReport/), trang đó CHƯA có hệ
+// thống login riêng. Nếu chặn save_qty, công nhân sẽ không nhập SL được nữa —
+// rủi ro thật (mất khả năng vận hành) lớn hơn nhiều lợi ích bảo mật ở đây.
+// Khi DailyReport có login riêng (xem P3-C tích hợp), mới đưa save_qty vào lại.
+$writeActions = ['save_worker','add_worker','save_plan','import_excel','save_ctsx','delete_month'];
 if (in_array($action, $writeActions) && !isset($_SESSION['user_id'])) {
     http_response_code(401);
     echo json_encode(['success'=>false,'error'=>'Cần đăng nhập trước khi sửa dữ liệu']);

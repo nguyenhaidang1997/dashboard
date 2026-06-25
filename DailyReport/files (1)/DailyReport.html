@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>DailyReport Page</title>
+		<link rel="stylesheet" href="../Lib/main.css" />
+		<link rel="stylesheet" href="./css/index.css" />
+	</head>
+	<body>
+		<header>Dailyreport Input</header>
+		<div class="main__wrapper">
+			<div class="left__wrapper">
+				<div>
+					<table id="input_table_1">
+						<thead>
+							<tr>
+								<th data-i18n="ngay_sx">Ngày SX</th>
+								<td>
+									<input
+										id="production_date"
+										type="date"
+										class="no-input save-data need-clear" />
+									<select
+										id="drawing_type_id"
+										class="no-input save-data need-clear"></select>
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="gio_sx">Giờ SX</th>
+								<td>
+									<input
+										id="production_time_start"
+										type="time"
+										class="no-input save-data need-clear" />
+									<input
+										id="production_time_end"
+										type="time"
+										class="no-input save-data need-clear" />
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="nhan_vien">Nhân viên</th>
+								<td>
+									<div class="ac-real-wrapper">
+										<input id="staff" type="text" class="need-clear no-need ac-real" placeholder="Tìm theo tên..." autocomplete="off"/>
+										<div class="ac-real-list" id="acl-staff"></div>
+									</div>
+									<select id="staff_id" class="no-input save-data need-clear" style="display:none"></select>
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="ma_ct">Mã CT</th>
+								<td>
+									<button id="select_ordersheet">Sel</button>
+									<select
+										id="ordersheet_id"
+										class="save-data need-clear no-need"></select>
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="ma_sp">Mã SP</th>
+								<td>
+									<div class="ac-real-wrapper">
+										<input id="production_number" type="text" class="need-clear no-need ac-real" placeholder="MB63TD / S409 / S410..." autocomplete="off"/>
+										<div class="ac-real-list" id="acl-production_number"></div>
+									</div>
+									<select id="production_number_id" class="no-input save-data need-clear" style="display:none"></select>
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="ma_khuon">Mã Khuôn</th>
+								<td>
+									<div class="ac-real-wrapper">
+										<input id="die_number" type="text" class="need-clear no-need ac-real" placeholder="Tìm mã khuôn..." autocomplete="off"/>
+										<div class="ac-real-list" id="acl-die_number"></div>
+									</div>
+									<select id="die_number_id" class="no-input save-data need-clear" style="display:none"></select>
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="tt_khuon">TT Khuôn</th>
+								<td>
+									<select
+										id="die_status_id"
+										class="no-input save-data need-clear"></select>
+									<input
+										id="die_status_note"
+										type="text"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="ma_plug">Mã Plug</th>
+								<td>
+									<div class="ac-real-wrapper">
+										<input id="plug_number" type="text" class="need-clear no-need ac-real" placeholder="Tìm mã plug..." autocomplete="off"/>
+										<div class="ac-real-list" id="acl-plug_number"></div>
+									</div>
+									<select id="plug_number_id" class="no-input save-data need-clear" style="display:none"></select>
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="tt_plug">TT Plug</th>
+								<td>
+									<select
+										id="plug_status_id"
+										class="no-input save-data need-clear"></select>
+									<input
+										id="plug_status_note"
+										type="text"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="ngay_dun">Ngày đùn</th>
+								<td>
+									<input
+										id="press_date"
+										type="date"
+										class="need-clear no-need" />
+								</td>
+							</tr>
+
+							<tr>
+								<th colspan="2" style="background: #0f2b4a">
+									<span data-i18n="chon_lo_ep">📋 Chọn lô ép (tự động theo Mã SP)</span>
+								</th>
+							</tr>
+
+							<tr>
+								<th data-i18n="khuon">Khuôn</th>
+								<td>
+									<select
+										style="width: 100%"
+										id="press_id"
+										class="need-clear no-need"></select>
+								</td>
+							</tr>
+						</thead>
+					</table>
+
+					<div id="press_options_wrapper" style="margin-top: 10px">
+						<table id="press_options_table" style="width: 100%">
+							<thead>
+								<tr>
+									<th data-i18n="ngay_dun">Ngày đùn</th>
+									<th>Số lượng</th>
+									<th>Số rack</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+
+					<table id="input_table_2">
+						<thead>
+							<tr>
+								<th colspan="2" data-i18n="dieu_chinh_khuon">Điều chỉnh khuôn</th>
+							</tr>
+							<tr>
+								<th>Bu-lông A</th>
+								<td>
+									<input
+										id="buloong_a1"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										id="buloong_a2"
+										type="number"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th>Bu-lông B</th>
+								<td>
+									<input
+										id="buloong_b1"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										id="buloong_b2"
+										type="number"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th>Bu-lông C</th>
+								<td>
+									<input
+										id="buloong_c1"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										id="buloong_c2"
+										type="number"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th>Bu-lông D</th>
+								<td>
+									<input
+										id="buloong_d1"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										id="buloong_d2"
+										type="number"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+						</thead>
+					</table>
+
+					<table id="input_table_3">
+						<thead>
+							<tr>
+								<th colspan="2" data-i18n="bop_ong">Bóp ống</th>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">ĐC băng tải</th>
+								<td>
+									<input
+										id="conveyor_height"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										style="width: 50%"
+										id="conveyor_height_note"
+										type="text"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">KT bóp</th>
+								<td>
+									<input
+										id="compress_dim"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										style="width: 50%"
+										id="compress_dim_note"
+										type="text"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th>AS bóp</th>
+								<td>
+									<input
+										id="compress_pressure"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										style="width: 50%"
+										id="compress_pressure_note"
+										type="text"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+							<tr>
+								<th>Ngàm kẹp</th>
+								<td>
+									<input
+										id="clamp_pressure"
+										type="number"
+										class="no-input save-data need-clear" />
+									<input
+										style="width: 50%"
+										id="clamp_pressure_note"
+										type="text"
+										class="save-data need-clear no-need" />
+								</td>
+							</tr>
+						</thead>
+					</table>
+				</div>
+				<div>
+					<table id="input_table_4">
+						<thead>
+							<tr>
+								<th colspan="2" data-i18n="toc_do_keo">Tốc độ kéo</th>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">TĐ ban đầu</th>
+								<td>
+									<input
+										id="start_pull_speed"
+										type="number"
+										class="no-input save-data need-clear" />m/phút
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">TĐ kéo chính</th>
+								<td>
+									<input
+										id="main_pull_speed"
+										type="number"
+										class="no-input save-data need-clear" />m/phút
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">TĐ kết thúc</th>
+								<td>
+									<input
+										id="end_pull_speed"
+										type="number"
+										class="no-input save-data need-clear" />m/phút
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">TĐ đầu đẩy</th>
+								<td>
+									<input
+										id="pusher_speed"
+										type="number"
+										class="no-input save-data need-clear" />
+									%
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">Lực kéo</th>
+								<td>
+									<input
+										id="puller_force"
+										type="number"
+										class="no-input save-data need-clear" />
+									kN
+								</td>
+							</tr>
+						</thead>
+					</table>
+					<table id="input_table_5">
+						<thead>
+							<tr>
+								<th colspan="2" data-i18n="chinh_thang">Chỉnh thẳng</th>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">Loại máy</th>
+								<td>
+									<select id="straight" class="no-input save-data need-clear">
+										<option value="0">0</option>
+										<option value="1">Máy lớn</option>
+										<option value="2">Máy nhỏ</option>
+									</select>
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">Độ nghiêng CL</th>
+								<td>
+									<input
+										id="angle"
+										type="number"
+										class="no-input save-data need-clear" />
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">Khoảng cách</th>
+								<td>
+									<input
+										id="roller_dis"
+										type="number"
+										class="no-input save-data need-clear" />mm
+								</td>
+							</tr>
+							<tr>
+								<th style="font-size: 9px">Tốc độ quay</th>
+								<td>
+									<input
+										id="roller_speed"
+										type="number"
+										class="no-input save-data need-clear" />v/min
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="ngay_cat">Ngày cắt</th>
+								<td>
+									<input
+										id="cutting_date"
+										type="date"
+										class="no-input save-data need-clear" />
+								</td>
+							</tr>
+							<tr>
+								<th data-i18n="nv_cat">NV cắt</th>
+								<td>
+									<input
+										id="staff_cut"
+										type="text"
+										class="need-clear no-need" />
+									<select
+										id="cutting_staff_id"
+										class="no-input save-data need-clear"></select>
+								</td>
+							</tr>
+							<tr>
+								<th>File</th>
+								<td>
+									<input type="file" id="file_upload" />
+									<label
+										id="file_url"
+										for="file_upload"
+										class="save-data need-clear no-need"
+										>No file</label
+									>
+									<button id="preview__button" disabled>Xem</button>
+								</td>
+							</tr>
+						</thead>
+					</table>
+					<table id="select_rack_table">
+						<thead>
+							<tr>
+								<th>rack_id</th>
+								<th>Rack</th>
+								<th>Lấy</th>
+								<th>Còn lại</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+			<div class="mid__wrapper">
+				<table id="input_rack_table">
+					<thead>
+						<tr>
+							<th></th>
+							<th colspan="5">Input</th>
+						</tr>
+						<tr>
+							<th>id</th>
+							<th>Prs date</th>
+							<th>Rack number</th>
+							<th>Quantity</th>
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+				<!-- <table id="output_rack_table">
+          <thead>
+            <tr><th></th><th colspan="5">Output</th></tr>
+            <tr>
+              <th>id</th>
+              <th>Order</th>
+              <th>Rack number</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table> 
+        <div class="input-block__outer">
+          <div class="input__title">Rack</div>
+          <input id="racknumber__input" class="need-clear no-input" type="text"/>
+          <div class="input__title">Qty</div>
+          <input id="rackqty__input" class="need-clear no-input" type="text" />
+          <button id="add_rack__button" disabled>Save</button>
+        </div> -->
+			</div>
+			<div class="right__wrapper">
+				<table id="profile_cut_table">
+					<thead>
+						<tr>
+							<th colspan="5">Profile</th>
+						</tr>
+						<tr>
+							<th>Order</th>
+							<th>Rack</th>
+							<th>OK</th>
+							<th>NG</th>
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+				<table id="add_profile_cut_table">
+					<thead>
+						<tr>
+							<th>OK</th>
+							<th><input id="profile_cut_ok" type="number" /></th>
+							<th>NG</th>
+							<th><input id="profile_cut_ng" type="number" /></th>
+							<th><button id="add_cut_button">Add</button></th>
+						</tr>
+					</thead>
+				</table>
+			</div>
+		</div>
+
+		<div class="button__wrapper">
+			<button id="save__button" disabled data-i18n="save">Save</button>
+			<button id="update__button" disabled data-i18n="update">Update</button>
+			<div class="input-block__outer">
+				<div class="input__title">P Type</div>
+				<select id="production_filter"></select>
+			</div>
+			<div class="input-block__outer">
+				<div class="input__title">Product</div>
+				<input id="production_type_filter" class="need-clear" type="text" />
+			</div>
+			<div class="input-block__outer">
+				<div class="input__title">Term</div>
+				<input id="start-term" class="need-clear" type="date" />-
+				<input id="end-term" class="need-clear" type="date" />
+			</div>
+		</div>
+		<div class="summary__wrapper">
+			<table id="summary__table">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th data-i18n="ngay_sx">Ngày SX</th>
+						<th data-i18n="ma_sp">Mã SP</th>
+						<th>Start</th>
+						<th>Finish</th>
+						<th data-i18n="khuon">Khuôn</th>
+						<th>Plug</th>
+						<th>NV báo cáo</th>
+						<th>OK</th>
+						<th>NG</th>
+						<th>Tổng SL</th>
+						<th>Sửa</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<script src="../Lib/jquery.min.js"></script>
+		<script src="./scr/index.js"></script>
+	</body>
+</html>

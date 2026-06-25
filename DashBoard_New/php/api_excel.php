@@ -114,7 +114,16 @@ PYEOF;
         $saved = 0; $skipped = 0;
 
         $stmtKH = $db->prepare("INSERT INTO t_plan_actual (month,day,sku_db,kh,source,updated_by) VALUES (?,?,?,?,'excel_import','excel_import') ON DUPLICATE KEY UPDATE kh=VALUES(kh),source='excel_import',updated_at=CURRENT_TIMESTAMP");
-        $stmtTT = $db->prepare("INSERT INTO t_plan_actual (month,day,sku_db,tt,source,updated_by) VALUES (?,?,?,?,'excel_import','excel_import') ON DUPLICATE KEY UPDATE tt=VALUES(tt),source='excel_import',updated_at=CURRENT_TIMESTAMP");
+        // P3: cùng logic bảo vệ như save_plan — Excel import KHÔNG ghi đè TT
+        // nếu ô đó đã có dữ liệu thật từ DailyReport (source='daily_report').
+        $stmtTT = $db->prepare("
+            INSERT INTO t_plan_actual (month,day,sku_db,tt,source,updated_by)
+            VALUES (?,?,?,?,'excel_import','excel_import')
+            ON DUPLICATE KEY UPDATE
+                tt         = IF(source='daily_report', tt, VALUES(tt)),
+                source     = IF(source='daily_report', source, 'excel_import'),
+                updated_at = IF(source='daily_report', updated_at, CURRENT_TIMESTAMP)
+        ");
 
         foreach ($parsed as $item) {
             $sku    = trim($item['sku']);

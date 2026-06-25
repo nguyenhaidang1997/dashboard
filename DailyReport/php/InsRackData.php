@@ -4,25 +4,41 @@ $dbh = new DBHandler();
 if ($dbh->getInstance() === null) {
     die("No database connection");
 }
-$data = file_get_contents('php://input');
-$data_json = json_decode($data);
-$targetId = array_pop($data_json);
 
 /*
- * v2 — Bổ sung: mỗi rack input được lưu, tự sinh N×2 dòng t_finished_piece
- * tương ứng (N = quantity lấy từ rack đó). Mã piece_code = "{order}.{1|2}",
- * với "order" là số thứ tự TĂNG DẦN xuyên suốt toàn bộ record này
- * (không reset theo từng rack riêng — input_order cộng dồn qua nhiều rack
- * trong cùng 1 lần Save, vì 1 lần SX có thể lấy từ nhiều rack khác nhau).
- *
- * Ví dụ: rack A lấy 3 → input_order 1,2,3 → piece 1.1,1.2,2.1,2.2,3.1,3.2
- *        rack B lấy 2 (cùng lần Save) → input_order tiếp tục 4,5 → 4.1,4.2,5.1,5.2
+ * InsRackData.php v3
+ * Fix: hỗ trợ cả 2 cách jQuery gửi data:
+ *   - raw JSON body (php://input) — khi JS gửi JSON.stringify() với contentType json
+ *   - URL-encoded string (mặc định jQuery) — khi JS gửi JSON.stringify() không có contentType
+ * v2: sinh t_finished_piece (mã cây 1.1/1.2) khi Save
  */
+
+$raw = file_get_contents('php://input');
+
+// Thử parse raw body trước
+$data_json = json_decode($raw);
+
+// Nếu raw body không phải JSON hợp lệ → thử đọc từ $_POST key đầu tiên
+if ($data_json === null && !empty($_POST)) {
+    $firstKey = array_key_first($_POST);
+    $data_json = json_decode($firstKey);
+    // Nếu vẫn null → thử decode URL-encoded value
+    if ($data_json === null) {
+        $data_json = json_decode(urldecode($raw));
+    }
+}
+
+if ($data_json === null || !is_array($data_json)) {
+    echo json_encode(["error" => "Không parse được data JSON. Raw: " . substr($raw, 0, 200)]);
+    exit;
+}
+
+$targetId = array_pop($data_json);
 
 try {
     $dbh->getInstance()->beginTransaction();
 
-    // Lấy input_order lớn nhất đã tồn tại cho drawing_id này (để cộng dồn nếu Update thêm rack)
+    // Lấy input_order lớn nhất đã tồn tại cho drawing_id này
     $stmtMax = $dbh->getInstance()->prepare(
         "SELECT COALESCE(MAX(input_order), 0) AS max_order FROM t_finished_piece WHERE drawing_id = :did"
     );
@@ -36,8 +52,8 @@ try {
             $ordinal  = $val[4];
 
             // Lưu rack đã dùng — giữ nguyên logic gốc
-            $sql = "INSERT INTO tube_drawing.t_used_extrusion_rack 
-                (using_aging_rack_id, quantity, drawing_id, ordinal) VALUES 
+            $sql = "INSERT INTO tube_drawing.t_used_extrusion_rack
+                (using_aging_rack_id, quantity, drawing_id, ordinal) VALUES
                 (:rack_id, :qty, :did, :ordinal)";
             $stmt = $dbh->getInstance()->prepare($sql);
             $stmt->execute([
@@ -47,15 +63,16 @@ try {
                 ':ordinal' => $ordinal
             ]);
 
-            // Sinh N×2 cây thành phẩm cho rack này
+            // Sinh N×2 cây thành phẩm
             for ($i = 1; $i <= $quantity; $i++) {
                 $currentOrder++;
                 foreach ([1, 2] as $pieceOrder) {
                     $pieceCode = $currentOrder . '.' . $pieceOrder;
-                    $sqlPiece = "INSERT INTO t_finished_piece
+                    $stmtPiece = $dbh->getInstance()->prepare(
+                        "INSERT INTO t_finished_piece
                         (drawing_id, rack_id, input_order, piece_order, piece_code)
-                        VALUES (:did, :rack_id, :input_order, :piece_order, :piece_code)";
-                    $stmtPiece = $dbh->getInstance()->prepare($sqlPiece);
+                        VALUES (:did, :rack_id, :input_order, :piece_order, :piece_code)"
+                    );
                     $stmtPiece->execute([
                         ':did'         => $targetId,
                         ':rack_id'     => $rackId,

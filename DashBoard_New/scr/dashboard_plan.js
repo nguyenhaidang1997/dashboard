@@ -44,10 +44,11 @@ function setPlanTT(mo, code, d, v) {
 }
 /* Save to localStorage immediately after each cell edit — no debounce */
 function _autoSavePlan(mo) {
-	/* 1. Lưu localStorage như cũ — luôn chạy dù offline */
+	/* 1. Lưu localStorage — CHỈ lưu KH (không lưu TT vì TT giờ đọc thẳng từ DB/t_profile_cut,
+	   cache TT sẽ gây hiển thị số cũ — Hướng B P3-C) */
 	const slice = {};
 	Object.entries(planData).forEach(([k, v]) => {
-		if (k.startsWith(mo)) slice[k] = v;
+		if (k.startsWith(mo) && k.includes('_kh_')) slice[k] = v; // chỉ giữ key chứa '_kh_'
 	});
 	localStorage.setItem('smc_plan_' + mo, JSON.stringify(slice));
 	const ts = document.getElementById('plan_save_ts');
@@ -589,8 +590,16 @@ function exportMonthCSV(mo) {
 	a.click();
 }
 function deleteMonth(mo) {
-	if (!confirm('Xóa data tháng ' + mo + '?')) return;
+	if (!confirm('Xóa data tháng ' + mo + '? (Xóa cả KH trên DB)')) return;
 	localStorage.removeItem('smc_plan_' + mo);
+	// Xóa KH trên DB luôn (TT không đụng vì TT từ DailyReport)
+	if (_apiAvailable) {
+		fetch(`${API_BASE}?action=delete_month`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ month: mo }),
+		}).catch((e) => console.warn('delete_month API error:', e));
+	}
 	showMonthArchive();
 }
 function showPlanSummary() {

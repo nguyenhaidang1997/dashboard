@@ -4,93 +4,175 @@
    Giữ NGUYÊN mọi nth-child width logic JS phụ thuộc
 ════════════════════════════════════════════════ */
 
-body { width: 100%; height: 100%; max-width: 1400px; margin: 0 auto; }
+body {
+	width: 100%;
+	height: 100%;
+	max-width: 2000px;
+	margin: 0 auto;
+}
 
 /* ── TABLE HEADER ── */
-thead > tr > th { border-bottom: 0; height: 26px; }
-thead th, tbody th {
-  background-color: var(--navy);
-  border: solid 1px rgba(255,255,255,.15);
-  color: white; text-align: center;
-  font-size: 11px; font-weight: 600;
+thead > tr > th {
+	border-bottom: 0;
+	height: 36px;
 }
-td, th { padding: 3px 6px; }
+thead th,
+tbody th {
+	background-color: var(--navy);
+	border: solid 1px rgba(255, 255, 255, 0.15);
+	color: white;
+	text-align: center;
+	font-size: 12px;
+	font-weight: 600;
+}
+td,
+th {
+	padding: 3px 7px;
+}
 
-table input { padding: 0 4px; width: 64px; }
-input[type="date"]{ width: 168px; }
-input[type="time"], input[type="number"]{ width: 70px; }
-select { width: 132px; height: 28px; }
+table input {
+	padding: 0 4px;
+	width: 64px;
+}
+input[type='date'] {
+	width: 168px;
+}
+input[type='time'],
+input[type='number'] {
+	width: 100px;
+}
+select {
+	width: 100px;
+	height: 28px;
+}
 
-tbody tr.selected-record { background-color: var(--blue-l); }
-tbody tr.selected-record input { background-color: var(--blue-l); }
+tbody tr.selected-record {
+	background-color: var(--blue-l);
+}
+tbody tr.selected-record input {
+	background-color: var(--blue-l);
+}
 
-button { height: auto; min-width: 78px; }
-.input__title { width: initial; padding: 3px 8px; }
+button {
+	height: auto;
+	min-width: 78px;
+}
+.input__title {
+	width: initial;
+	padding: 3px 8px;
+}
 
 /* ═══════════ PAGE LAYOUT — Card-based, rộng hơn ═══════════ */
 .main__wrapper {
-  padding: 18px;
-  height: auto; width: 100%;
-  display: flex; flex-direction: row;
-  gap: 16px; border-bottom: none;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  justify-content: center;
+	padding: 12px;
+	height: auto;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	gap: 12px;
+	border-bottom: none;
+	align-items: flex-start;
+	flex-wrap: wrap;
+	justify-content: left;
 }
 
 .left__wrapper {
-  width: 560px; height: auto;
-  display: flex; flex-direction: row;
-  background: #fff; border-radius: 12px;
-  box-shadow: var(--shd); padding: 16px;
-  border: 1px solid var(--bdr);
+	width: 360px;
+	height: auto;
+	display: flex;
+	flex-direction: row;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: var(--shd);
+	padding: 16px;
+	border: 1px solid var(--bdr);
 }
 .left__wrapper > .input__wrapper {
-  height: auto; width: 100%;
-  display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px;
+	height: auto;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
 }
 .left__wrapper > .input__wrapper > table {
-  border: 1px solid var(--bdr); border-radius: 8px; overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15,43,74,.04);
-  flex: 1 1 260px;
+	border: 1px solid var(--bdr);
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(15, 43, 74, 0.04);
+	flex: 1 1 260px;
 }
 .left__wrapper > .table__wrapper {
-  height: auto; width: 100%;
-  display: flex; flex-direction: row; justify-content: space-around;
-  margin-top: 12px; gap: 10px;
+	height: auto;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	margin-top: 12px;
+	gap: 10px;
 }
 
 .right__wrapper {
-  width: 280px; height: auto; border-left: none;
-  display: flex; align-items: stretch; justify-content: flex-start;
-  flex-direction: column; gap: 12px;
-  background: #fff; border-radius: 12px;
-  box-shadow: var(--shd); padding: 16px; border: 1px solid var(--bdr);
+	width: 360px;
+	height: auto;
+	border-left: none;
+	display: flex;
+	align-items: stretch;
+	justify-content: flex-start;
+	flex-direction: column;
+	gap: 12px;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: var(--shd);
+	padding: 16px;
+	border: 1px solid var(--bdr);
 }
 .mid__wrapper {
-  width: 320px; height: auto; border-left: none;
-  display: flex; align-items: stretch; justify-content: flex-start;
-  flex-direction: column; gap: 12px;
-  background: #fff; border-radius: 12px;
-  box-shadow: var(--shd); padding: 16px; border: 1px solid var(--bdr);
+	width: 360px;
+	height: auto;
+	border-left: none;
+	display: flex;
+	align-items: stretch;
+	justify-content: flex-start;
+	flex-direction: column;
+	gap: 12px;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: var(--shd);
+	padding: 16px;
+	border: 1px solid var(--bdr);
 }
 
 .button__wrapper {
-  display: flex; flex-direction: row; flex-wrap: wrap;
-  height: auto; align-items: center; gap: 10px;
-  border-bottom: none; padding: 12px 18px;
-  background: #fff; border-radius: 12px;
-  box-shadow: var(--shd); width: calc(100% - 36px);
-  border: 1px solid var(--bdr);
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	height: auto;
+	align-items: center;
+	gap: 10px;
+	border-bottom: none;
+	padding: 12px 18px;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: var(--shd);
+	width: calc(100% - 36px);
+	border: 1px solid var(--bdr);
 }
 
 .summary__wrapper {
-  display: flex; align-items: flex-start; justify-content: center;
-  height: auto; padding: 14px 18px 18px; width: 100%;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	height: auto;
+	padding: 14px 18px 18px;
+	width: 100%;
 }
 .summary__wrapper table {
-  background: #fff; border-radius: 12px;
-  box-shadow: var(--shd); border: 1px solid var(--bdr); width: 100%;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: var(--shd);
+	border: 1px solid var(--bdr);
+	width: 100%;
 }
 
 /* ═══ Section title labels ═══ */
@@ -99,134 +181,357 @@ button { height: auto; min-width: 78px; }
 #input_table_3 thead tr:first-child th,
 #input_table_4 thead tr:first-child th,
 #input_table_5 thead tr:first-child th {
-  background: var(--blue); font-size: 11.5px; letter-spacing: .3px;
+	background: var(--blue);
+	font-size: 12px;
+	letter-spacing: 0.3px;
 }
 
 /* ═══════════ FIX: label/input misalignment ═══════════
    Nguyên nhân gốc: <th> không có display:flex giống <td>
    nên label và input lệch baseline khi <td> cao hơn <th> */
-#input_table_1 tr, #input_table_2 tr, #input_table_3 tr, #input_table_4 tr, #input_table_5 tr {
-  display: flex;
-  align-items: stretch;
+#input_table_1 tr,
+#input_table_2 tr,
+#input_table_3 tr,
+#input_table_4 tr,
+#input_table_5 tr {
+	display: flex;
+	align-items: stretch;
 }
-#input_table_1 tr th, #input_table_2 tr th, #input_table_3 tr th, #input_table_4 tr th, #input_table_5 tr th,
-#input_table_1 tr td, #input_table_2 tr td, #input_table_3 tr td, #input_table_4 tr td, #input_table_5 tr td {
-  display: flex;
-  align-items: center;
-  height: 26px;
+#input_table_1 tr th,
+#input_table_2 tr th,
+#input_table_3 tr th,
+#input_table_4 tr th,
+#input_table_5 tr th,
+#input_table_1 tr td,
+#input_table_2 tr td,
+#input_table_3 tr td,
+#input_table_4 tr td,
+#input_table_5 tr td {
+	display: flex;
+	align-items: center;
+	height: 26px;
 }
-#input_table_1 tr th, #input_table_2 tr th, #input_table_3 tr th, #input_table_4 tr th, #input_table_5 tr th {
-  justify-content: flex-start;
-  padding-left: 8px;
+#input_table_1 tr th,
+#input_table_2 tr th,
+#input_table_3 tr th,
+#input_table_4 tr th,
+#input_table_5 tr th {
+	justify-content: flex-start;
+	padding-left: 4px;
 }
-#input_table_1 tr td, #input_table_2 tr td, #input_table_3 tr td, #input_table_4 tr td, #input_table_5 tr td {
-  justify-content: flex-start;
-  gap: 5px;
-  padding: 2px 6px;
+#input_table_1 tr td,
+#input_table_2 tr td,
+#input_table_3 tr td,
+#input_table_4 tr td,
+#input_table_5 tr td {
+	justify-content: flex-start;
+	gap: 5px;
+	padding: 2px 6px;
 }
 
-#input_table_1 tr th:nth-child(1), #input_table_1 tr td:nth-child(1),
-#input_table_2 tr th:nth-child(1), #input_table_2 tr td:nth-child(1),
-#input_table_3 tr th:nth-child(1), #input_table_3 tr td:nth-child(1),
-#input_table_4 tr th:nth-child(1), #input_table_4 tr td:nth-child(1),
-#input_table_5 tr th:nth-child(1), #input_table_5 tr td:nth-child(1) {
-  width: 90px;
-  flex-shrink: 0;
+#input_table_1 tr th:nth-child(1),
+#input_table_1 tr td:nth-child(1),
+#input_table_2 tr th:nth-child(1),
+#input_table_2 tr td:nth-child(1),
+#input_table_3 tr th:nth-child(1),
+#input_table_3 tr td:nth-child(1),
+#input_table_4 tr th:nth-child(1),
+#input_table_4 tr td:nth-child(1),
+#input_table_5 tr th:nth-child(1),
+#input_table_5 tr td:nth-child(1) {
+	width: 120px;
+	flex-shrink: 0;
 }
-#input_table_1 tr th:nth-child(2), #input_table_1 tr td:nth-child(2),
-#input_table_2 tr th:nth-child(2), #input_table_2 tr td:nth-child(2),
-#input_table_3 tr th:nth-child(2), #input_table_3 tr td:nth-child(2),
-#input_table_4 tr th:nth-child(2), #input_table_4 tr td:nth-child(2),
-#input_table_5 tr th:nth-child(2), #input_table_5 tr td:nth-child(2) {
-  width: 180px;
-  flex-shrink: 0;
+#input_table_1 tr th:nth-child(2),
+#input_table_1 tr td:nth-child(2),
+#input_table_2 tr th:nth-child(2),
+#input_table_2 tr td:nth-child(2),
+#input_table_3 tr th:nth-child(2),
+#input_table_3 tr td:nth-child(2),
+#input_table_4 tr th:nth-child(2),
+#input_table_4 tr td:nth-child(2),
+#input_table_5 tr th:nth-child(2),
+#input_table_5 tr td:nth-child(2) {
+	width: 220px;
+	flex-shrink: 0;
 }
 
 /* ═══════════ INPUT ELEMENTS ═══════════ */
-.input-block__outer { height: auto; width: initial; margin: 0; }
-#file-upload__input { display: none; }
+.input-block__outer {
+	height: auto;
+	width: initial;
+	margin: 0;
+}
+#file-upload__input {
+	display: none;
+}
 #file-upload__input + label {
-  background-color: white; display: inline-block; cursor: pointer;
-  border: solid 1px var(--bdr); border-radius: 6px;
-  width: 210px; height: auto; padding: 6px 9px; font-size: 11px;
+	background-color: white;
+	display: inline-block;
+	cursor: pointer;
+	border: solid 1px var(--bdr);
+	border-radius: 6px;
+	width: 210px;
+	height: auto;
+	padding: 6px 9px;
+	font-size: 12px;
 }
-#press-direction_file { display: none; }
-#press-direction-date__select { display: none; }
+#press-direction_file {
+	display: none;
+}
+#press-direction-date__select {
+	display: none;
+}
 
-#file_upload { display: none; }
-#file_upload + label {
-  background-color: white; cursor: pointer; width: 160px;
-  color: var(--red); overflow: hidden;
-  border: 1px dashed var(--bdr); border-radius: 6px;
-  padding: 5px 9px; font-size: 11px; display: inline-block;
+#file_upload {
+	display: none;
 }
-#preview__button { width: auto; height: auto; margin: 0; padding: 5px 12px; }
-#add_rack__button { width: auto; }
-#start-term, #end-term { width: 118px; }
-#select_ordersheet { padding: 5px 10px; margin: 0; width: auto; }
+#file_upload + label {
+	background-color: white;
+	cursor: pointer;
+	width: 160px;
+	color: var(--red);
+	overflow: hidden;
+	border: 1px dashed var(--bdr);
+	border-radius: 6px;
+	padding: 5px 9px;
+	font-size: 12px;
+	display: inline-block;
+}
+#preview__button {
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 5px 12px;
+}
+#add_rack__button {
+	width: auto;
+}
+#start-term,
+#end-term {
+	width: 118px;
+}
+#select_ordersheet {
+	padding: 5px 10px;
+	margin: 0;
+	width: auto;
+}
 
 /* ═══════════ TABLES — giữ nguyên width logic, scroll cao hơn ═══════════ */
-.left__wrapper tbody { overflow-y: unset; }
+.left__wrapper tbody {
+	overflow-y: unset;
+}
 
-#select_rack_table tbody { height: 220px; width: 280px; display: block; overflow-y: auto; }
-#select_rack_table tr th:nth-child(1), #select_rack_table tr td:nth-child(1) { display: none; }
-#select_rack_table tr th:nth-child(2), #select_rack_table tr td:nth-child(2) { width: 110px; }
-#select_rack_table tr th:nth-child(3), #select_rack_table tr td:nth-child(3) { width: 90px; }
-#select_rack_table tr th:nth-child(3) input, #select_rack_table tr td:nth-child(3) input { padding: 0 4px; margin: 0; width: 76px; }
-#select_rack_table tr th:nth-child(4), #select_rack_table tr td:nth-child(4) { width: 80px; }
+#select_rack_table tbody {
+	height: 220px;
+	width: 250px;
+	display: block;
+	overflow-y: auto;
+}
+#select_rack_table tr th:nth-child(1),
+#select_rack_table tr td:nth-child(1) {
+	display: none;
+}
+#select_rack_table tr th:nth-child(2),
+#select_rack_table tr td:nth-child(2) {
+	width: 110px;
+}
+#select_rack_table tr th:nth-child(3),
+#select_rack_table tr td:nth-child(3) {
+	width: 90px;
+}
+#select_rack_table tr th:nth-child(3) input,
+#select_rack_table tr td:nth-child(3) input {
+	padding: 0 4px;
+	margin: 0;
+	width: 76px;
+}
+#select_rack_table tr th:nth-child(4),
+#select_rack_table tr td:nth-child(4) {
+	width: 80px;
+}
 
-#input_rack_table tbody { height: 320px; width: 290px; }
-#input_rack_table tr th:nth-child(1), #input_rack_table tr td:nth-child(1) { display: none; }
-#input_rack_table tr th:nth-child(2), #input_rack_table tr td:nth-child(2) { width: 110px; }
-#input_rack_table tr th:nth-child(3), #input_rack_table tr td:nth-child(3) { width: 90px; }
-#input_rack_table tr th:nth-child(4), #input_rack_table tr td:nth-child(4) { width: 70px; }
+#input_rack_table tbody {
+	height: 320px;
+	width: 290px;
+}
+#input_rack_table tr th:nth-child(1),
+#input_rack_table tr td:nth-child(1) {
+	display: none;
+}
+#input_rack_table tr th:nth-child(2),
+#input_rack_table tr td:nth-child(2) {
+	width: 120px;
+}
+#input_rack_table tr th:nth-child(3),
+#input_rack_table tr td:nth-child(3) {
+	width: 100px;
+}
+#input_rack_table tr th:nth-child(4),
+#input_rack_table tr td:nth-child(4) {
+	width: 100px;
+}
 
-#output_rack_table tbody { height: 145px; width: 260px; }
-#output_rack_table tr th:nth-child(1), #output_rack_table tr td:nth-child(1) { display: none; }
-#output_rack_table tr th:nth-child(2), #output_rack_table tr td:nth-child(2) { width: 100px; }
-#output_rack_table tr th:nth-child(3), #output_rack_table tr td:nth-child(3) { width: 80px; }
-#output_rack_table tr th:nth-child(4), #output_rack_table tr td:nth-child(4) { width: 60px; }
+#output_rack_table tbody {
+	height: 145px;
+	width: 260px;
+}
+#output_rack_table tr th:nth-child(1),
+#output_rack_table tr td:nth-child(1) {
+	display: none;
+}
+#output_rack_table tr th:nth-child(2),
+#output_rack_table tr td:nth-child(2) {
+	width: 100px;
+}
+#output_rack_table tr th:nth-child(3),
+#output_rack_table tr td:nth-child(3) {
+	width: 80px;
+}
+#output_rack_table tr th:nth-child(4),
+#output_rack_table tr td:nth-child(4) {
+	width: 60px;
+}
 
-#profile_cut_table tbody { height: 280px; width: 250px; }
-#profile_cut_table tr th:nth-child(1), #profile_cut_table tr td:nth-child(1) { width: 56px; }
-#profile_cut_table tr th:nth-child(2), #profile_cut_table tr td:nth-child(2) { width: 56px; }
-#profile_cut_table tr th:nth-child(3), #profile_cut_table tr td:nth-child(3) { width: 56px; }
-#profile_cut_table tr th:nth-child(4), #profile_cut_table tr td:nth-child(4) { width: 56px; }
-#profile_cut_table tr th:nth-child(5), #profile_cut_table tr td:nth-child(5) { width: 30px; }
-#profile_cut_table tr td:nth-child(3) input, #profile_cut_table tr td:nth-child(4) input { width: 50px; padding: 0 2px; margin: 0; }
+#profile_cut_table tbody {
+	height: 280px;
+	width: 250px;
+}
+#profile_cut_table tr th:nth-child(1),
+#profile_cut_table tr td:nth-child(1) {
+	width: 108px;
+}
+#profile_cut_table tr th:nth-child(2),
+#profile_cut_table tr td:nth-child(2) {
+	width: 72px;
+}
+#profile_cut_table tr th:nth-child(3),
+#profile_cut_table tr td:nth-child(3) {
+	width: 72px;
+}
+#profile_cut_table tr th:nth-child(4),
+#profile_cut_table tr td:nth-child(4) {
+	width: 72px;
+}
+#profile_cut_table tr th:nth-child(5),
+#profile_cut_table tr td:nth-child(5) {
+	width: 72px;
+}
+#profile_cut_table tr td:nth-child(3) input,
+#profile_cut_table tr td:nth-child(4) input {
+	width: 50px;
+	padding: 0 2px;
+	margin: 0;
+}
 
-#add_profile_cut_table tbody { height: auto; width: 250px; }
-#add_profile_cut_table tr th:nth-child(1), #add_profile_cut_table tr td:nth-child(1) { width: 34px; }
-#add_profile_cut_table tr th:nth-child(2), #add_profile_cut_table tr td:nth-child(2) { width: 68px; }
-#add_profile_cut_table tr th:nth-child(2) input, #add_profile_cut_table tr td:nth-child(2) input { width: 62px; }
-#add_profile_cut_table tr th:nth-child(3), #add_profile_cut_table tr td:nth-child(3) { width: 34px; }
-#add_profile_cut_table tr th:nth-child(4), #add_profile_cut_table tr td:nth-child(4) { width: 68px; }
-#add_profile_cut_table tr th:nth-child(4) input, #add_profile_cut_table tr td:nth-child(4) input { width: 62px; }
-#add_profile_cut_table tr th:nth-child(5), #add_profile_cut_table tr td:nth-child(5) { width: 34px; }
+#add_profile_cut_table tbody {
+	height: auto;
+	width: 250px;
+}
+#add_profile_cut_table tr th:nth-child(1),
+#add_profile_cut_table tr td:nth-child(1) {
+	width: 34px;
+}
+#add_profile_cut_table tr th:nth-child(2),
+#add_profile_cut_table tr td:nth-child(2) {
+	width: 68px;
+}
+#add_profile_cut_table tr th:nth-child(2) input,
+#add_profile_cut_table tr td:nth-child(2) input {
+	width: 62px;
+}
+#add_profile_cut_table tr th:nth-child(3),
+#add_profile_cut_table tr td:nth-child(3) {
+	width: 34px;
+}
+#add_profile_cut_table tr th:nth-child(4),
+#add_profile_cut_table tr td:nth-child(4) {
+	width: 68px;
+}
+#add_profile_cut_table tr th:nth-child(4) input,
+#add_profile_cut_table tr td:nth-child(4) input {
+	width: 62px;
+}
+#add_profile_cut_table tr th:nth-child(5),
+#add_profile_cut_table tr td:nth-child(5) {
+	width: 34px;
+}
 
-#add_cut_button { width: auto; margin: 0; padding: 5px 10px; }
+#add_cut_button {
+	width: auto;
+	margin: 0;
+	padding: 5px 10px;
+}
 
 /* ═══ SUMMARY TABLE — mở rộng, scroll dọc cao hơn ═══ */
-#summary__table tr.no-display { display: none; }
-#summary__table { width: 100%; }
-#summary__table tbody { height: 320px; }
-#summary__table th { padding: 6px; }
-#summary__table tr th:nth-child(1), #summary__table tr td:nth-child(1) { display: none; }
-#summary__table tr th:nth-child(2), #summary__table tr td:nth-child(2) { width: 11%; text-align: center; }
-#summary__table tr th:nth-child(3), #summary__table tr td:nth-child(3) { width: 15%; text-align: center; }
-#summary__table tr th:nth-child(4), #summary__table tr td:nth-child(4),
-#summary__table tr th:nth-child(5), #summary__table tr td:nth-child(5) { width: 7%; text-align: center; }
-#summary__table tr th:nth-child(6), #summary__table tr td:nth-child(6),
-#summary__table tr th:nth-child(7), #summary__table tr td:nth-child(7) { width: 11%; text-align: center; }
+#summary__table tr.no-display {
+	display: none;
+}
+#summary__table {
+	width: 100%;
+}
+#summary__table tbody {
+	height: 320px;
+}
+#summary__table th {
+	padding: 6px;
+}
+#summary__table tr th:nth-child(1),
+#summary__table tr td:nth-child(1) {
+	display: none;
+}
+#summary__table tr th:nth-child(2),
+#summary__table tr td:nth-child(2) {
+	width: 11%;
+	text-align: center;
+}
+#summary__table tr th:nth-child(3),
+#summary__table tr td:nth-child(3) {
+	width: 15%;
+	text-align: center;
+}
+#summary__table tr th:nth-child(4),
+#summary__table tr td:nth-child(4),
+#summary__table tr th:nth-child(5),
+#summary__table tr td:nth-child(5) {
+	width: 7%;
+	text-align: center;
+}
+#summary__table tr th:nth-child(6),
+#summary__table tr td:nth-child(6),
+#summary__table tr th:nth-child(7),
+#summary__table tr td:nth-child(7) {
+	width: 11%;
+	text-align: center;
+}
 /* NEW columns: staff_name, total_ok, total_ng, total_qty, action */
-#summary__table tr th:nth-child(8), #summary__table tr td:nth-child(8) { width: 12%; text-align: center; }
-#summary__table tr th:nth-child(9), #summary__table tr td:nth-child(9) {
-  width: 8%; text-align: center; color: var(--grn); font-weight: 700;
+#summary__table tr th:nth-child(8),
+#summary__table tr td:nth-child(8) {
+	width: 12%;
+	text-align: center;
 }
-#summary__table tr th:nth-child(10), #summary__table tr td:nth-child(10) {
-  width: 8%; text-align: center; color: var(--red); font-weight: 700;
+#summary__table tr th:nth-child(9),
+#summary__table tr td:nth-child(9) {
+	width: 8%;
+	text-align: center;
+	color: var(--grn);
+	font-weight: 700;
 }
-#summary__table tr th:nth-child(11), #summary__table tr td:nth-child(11) {
-  width: 9%; text-align: center; font-weight: 700;
+#summary__table tr th:nth-child(10),
+#summary__table tr td:nth-child(10) {
+	width: 8%;
+	text-align: center;
+	color: var(--red);
+	font-weight: 700;
 }
-#summary__table tr th:nth-child(12), #summary__table tr td:nth-child(12) { width: 60px; min-width: 60px; }
+#summary__table tr th:nth-child(11),
+#summary__table tr td:nth-child(11) {
+	width: 9%;
+	text-align: center;
+	font-weight: 700;
+}
+#summary__table tr th:nth-child(12),
+#summary__table tr td:nth-child(12) {
+	width: 60px;
+	min-width: 60px;
+}

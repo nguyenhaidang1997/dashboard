@@ -890,3 +890,39 @@ window.addEventListener('resize', () => {
 		} catch (e) {}
 	});
 });
+
+/* P3-B: Realtime — 2 cơ chế kết hợp:
+   1. Polling 10s (cho multi-machine)
+   2. localStorage event (instant khi cùng browser)
+   Chỉ patch ô TT trong DOM — KHÔNG đụng planData, KHÔNG trigger chart */
+async function _rtRefresh() {
+	if (document.body.classList.contains('edit-mode')) return;
+	const activePanel = document.querySelector('.panel.act');
+	if (!activePanel) return;
+	const activeTab = activePanel.id?.replace('tab-', '');
+	if (!['plan', 'overview', 'compare'].includes(activeTab)) return;
+	const month = document.getElementById('plan_month_sel')?.value || new Date().toISOString().slice(0, 7);
+
+	// Fetch thẳng từ API, không qua apiLoadPlanActual (tránh ghi vào planData → trigger chart)
+	try {
+		const r = await fetch(`${API_BASE}?action=get_plan_actual&month=${month}`);
+		const d = await r.json();
+		if (!d.success) return;
+
+		// Chỉ patch ô TT có data-tt-cell — không đụng gì khác
+		d.data.forEach((row) => {
+			const el = document.querySelector(
+				`[data-tt-cell="1"][data-sku="${row.sku}"][data-day="${row.day}"]`
+			);
+			if (!el) return;
+			const newTT = row.tt || 0;
+			const cur = parseInt(el.value) || 0;
+			if (cur !== newTT) {
+				el.value = newTT || '';
+				el.style.fontWeight = newTT ? '700' : '400';
+			}
+		});
+	} catch (e) { /* silent fail */ }
+}
+setInterval(_rtRefresh, 10000);
+window.addEventListener('storage', (e) => { if (e.key === 'dr_last_sync') _rtRefresh(); });
