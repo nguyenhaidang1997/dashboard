@@ -1,20 +1,21 @@
 <?php
 require_once('../../connection.php');
 $dbh = new DBHandler();
-if ($dbh->getInstance() === null) {
-    die("No database connection");
-}
-$drawing_id = $_POST['drawing_id'];
+if ($dbh->getInstance() === null) die("No database connection");
+
+$drawing_id = intval($_POST['drawing_id'] ?? 0);
+if (!$drawing_id) { echo json_encode([]); exit; }
+
 try {
-    $sql = "SELECT order_number, rack_number, ok_quantity, ng_quantity 
-    FROM tube_drawing.t_profile_cut 
-    WHERE tube_drawing.t_profile_cut.drawing_id = '$drawing_id'
-    ORDER BY order_number ASC";
-    $stmt = $dbh->getInstance()->prepare($sql);
-    $stmt->execute();
+    $stmt = $dbh->getInstance()->prepare(
+        "SELECT ok_quantity, ng_quantity, rack_number
+         FROM t_profile_cut
+         WHERE drawing_id = ?
+         ORDER BY id ASC"
+    );
+    $stmt->execute([$drawing_id]);
     echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
-} 
-catch(PDOException $e) {
-    echo $e;
+} catch(PDOException $e) {
+    echo json_encode(["error" => $e->getMessage()]);
 }
 ?>

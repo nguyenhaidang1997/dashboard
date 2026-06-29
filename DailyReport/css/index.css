@@ -39,10 +39,10 @@ input[type='date'] {
 }
 input[type='time'],
 input[type='number'] {
-	width: 100px;
+	width: 65px;
 }
 select {
-	width: 100px;
+	width: 65px;
 	height: 28px;
 }
 
@@ -113,7 +113,7 @@ button {
 }
 
 .right__wrapper {
-	width: 360px;
+	width: 300px;
 	height: auto;
 	border-left: none;
 	display: flex;
@@ -128,7 +128,7 @@ button {
 	border: 1px solid var(--bdr);
 }
 .mid__wrapper {
-	width: 360px;
+	width: 300px;
 	height: auto;
 	border-left: none;
 	display: flex;
@@ -143,7 +143,7 @@ button {
 	border: 1px solid var(--bdr);
 }
 .right__right__wrapper {
-	width: 900px;
+	width: 1000px;
 	height: auto;
 	border-left: none;
 	display: flex;
@@ -267,7 +267,7 @@ button {
 #input_table_4 tr td:nth-child(2),
 #input_table_5 tr th:nth-child(2),
 #input_table_5 tr td:nth-child(2) {
-	width: 220px;
+	width: 150px;
 	flex-shrink: 0;
 }
 
@@ -367,8 +367,8 @@ button {
 }
 
 #input_rack_table tbody {
-	height: 320px;
-	width: 320px;
+	height: 280px;
+	width: 280px;
 }
 #input_rack_table tr th:nth-child(1),
 #input_rack_table tr td:nth-child(1) {
@@ -380,17 +380,17 @@ button {
 }
 #input_rack_table tr th:nth-child(3),
 #input_rack_table tr td:nth-child(3) {
-	width: 100px;
+	width: 80px;
 }
 #input_rack_table tr th:nth-child(4),
 #input_rack_table tr td:nth-child(4) {
-	width: 100px;
+	width: 80px;
 }
 
 /* ═══════════ FINISH PIECES TABKE — giữ nguyên width logic, scroll cao hơn ═══════════ */
 #finished_piece_table tbody {
 	height: 320px;
-	width: 320px;
+	width: 800px;
 }
 #finished_piece_table tr th:nth-child(1),
 #finished_piece_table tr td:nth-child(1) {

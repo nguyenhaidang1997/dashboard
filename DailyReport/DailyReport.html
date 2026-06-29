@@ -512,7 +512,38 @@
 					</thead>
 					<tbody></tbody>
 				</table>
-				
+				<div style="text-align:right; margin-top:6px;">
+                 <button id="add_rack_confirm__button" style="background:var(--grn); min-width:80px;">
+                  ➕ ADD
+                  </button>
+                </div>
+				<div id="fp_summary_bar">
+                <div class="fp-sum-row">
+               <div class="fp-sum-chip">
+               <span class="fp-sum-label">⏱ Tổng HĐ</span>
+                <span id="fp_total_active" class="fp-sum-val">—</span>
+        </div>
+        <div class="fp-sum-chip">
+            <span class="fp-sum-label">⏸ Gián đoạn</span>
+            <span id="fp_total_stop" class="fp-sum-val">—</span>
+        </div>
+        <div class="fp-sum-chip">
+            <span class="fp-sum-label">📦 Tổng SP</span>
+            <span id="fp_total_pcs" class="fp-sum-val">—</span>
+        </div>
+    </div>
+    <div class="fp-sum-row" style="margin-top:8px;">
+        <div class="fp-sum-chip fp-sum-ok">
+            <span class="fp-sum-label">✅ OK</span>
+            <input id="fp_ok_input" type="number" min="0" class="fp-sum-input" placeholder="0"/>
+        </div>
+        <div class="fp-sum-chip fp-sum-ng">
+            <span class="fp-sum-label">❌ NG</span>
+            <input id="fp_ng_input" type="number" min="0" class="fp-sum-input" placeholder="0"/>
+        </div>
+        <button id="fp_save_okng">💾 Lưu OK/NG</button>
+    </div>
+          </div>
 			</div>
 
 
@@ -520,29 +551,7 @@
 
 			<!--  RIGHT RIGHT WRAPPER -->
 <div class="right__right__wrapper">
-	<div id="fp_summary_bar" style="display:flex; gap:12px; margin-bottom:10px; flex-wrap:wrap;">
-    <div class="fp-sum-chip">
-        <span class="fp-sum-label">⏱ Tổng HĐ</span>
-        <span id="fp_total_active" class="fp-sum-val">—</span>
-    </div>
-    <div class="fp-sum-chip">
-        <span class="fp-sum-label">⏸ Gián đoạn</span>
-        <span id="fp_total_stop" class="fp-sum-val">—</span>
-    </div>
-    <div class="fp-sum-chip">
-        <span class="fp-sum-label">📦 Tổng SP</span>
-        <span id="fp_total_pcs" class="fp-sum-val">—</span>
-    </div>
-    <div class="fp-sum-chip ok-cell">
-        <span class="fp-sum-label">✅ OK</span>
-        <input id="fp_ok_input" type="number" min="0" class="fp-sum-input" placeholder="0"/>
-    </div>
-    <div class="fp-sum-chip ng-cell">
-        <span class="fp-sum-label">❌ NG</span>
-        <input id="fp_ng_input" type="number" min="0" class="fp-sum-input" placeholder="0"/>
-    </div>
-    <button id="fp_save_okng" style="padding:4px 12px; background:var(--navy); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:11px;">Lưu OK/NG</button>
-</div>
+
 
 			 <table id="finished_piece_table" style="width:100%">
              <thead>
