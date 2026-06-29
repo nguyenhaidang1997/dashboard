@@ -6,17 +6,11 @@ if ($dbh->getInstance() === null) {
 }
 $datetime = date("Y-m-d H:i:s");
 try {
-    /* 
-     * v2: Thêm 3 cột mới so với bản gốc:
-     *   - staff_name      : JOIN m_staff lấy tên người báo cáo
-     *   - total_qty       : SUM(ok_quantity + ng_quantity) từ t_profile_cut, GROUP theo drawing_id
-     *   - total_ok / total_ng : SUM riêng OK/NG
-     *   - is_manual       : nếu admin đã sửa tay thì = 1, FE hiển thị icon khác
-     * Dùng LEFT JOIN subquery để không loại record nào chưa có profile_cut (total=NULL→0 ở FE)
-     */
     $sql = "SELECT 
     tube_drawing.t_drawing.id,
     tube_drawing.t_drawing.production_date,
+    tube_drawing.t_drawing.drawing_type_id,
+    tube_drawing.m_drawing_type.m_drawing_type AS drawing_type_name,
     tube_drawing.m_production_numbers.production_number,
     tube_drawing.t_drawing.production_time_start,
     tube_drawing.t_drawing.production_time_end,
@@ -37,6 +31,8 @@ LEFT JOIN
     tube_drawing.m_plugs ON tube_drawing.m_plugs.id = tube_drawing.t_drawing.plug_number_id
 LEFT JOIN
     tube_drawing.m_staff ON tube_drawing.m_staff.id = tube_drawing.t_drawing.staff_id
+LEFT JOIN
+    tube_drawing.m_drawing_type ON tube_drawing.m_drawing_type.id = tube_drawing.t_drawing.drawing_type_id
 LEFT JOIN
     (SELECT drawing_id,
             SUM(ok_quantity) AS total_ok,

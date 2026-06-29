@@ -137,6 +137,8 @@ function buildPlanTable() {
      (would overwrite in-memory edits that haven't been saved yet) */
 	if (!_planLoadedMonths) _planLoadedMonths = {};
 	if (!_planLoadedMonths[mo]) {
+		apiLoadPlanActual(mo); // Load TT from DB for this month (async)
+
 		const stored = localStorage.getItem('smc_plan_' + mo);
 		if (stored)
 			try {
@@ -1429,4 +1431,3 @@ function clearMonthData() {
 	buildPlanTable();
 	buildHeatmap();
 }
-

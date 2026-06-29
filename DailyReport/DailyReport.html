@@ -176,7 +176,13 @@
 							</tr>
 						</thead>
 					</table>
-
+           
+					<div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+                       <label style="font-size:11px; color:#0f2b4a; font-weight:600;">Đánh số từ:</label>
+                         <input id="piece_start_order" type="number" min="1" value="1" 
+                               style="width:70px; padding:4px 8px; border:1px solid #d1d5db; border-radius:6px; font-size:12px;"/>
+                            <span style="font-size:10px; color:#6b7280;" id="piece_start_hint"></span>
+                    </div>
 					<div id="press_options_wrapper" style="margin-top: 10px">
 						<table id="press_options_table" style="width: 100%">
 							<thead>
@@ -439,10 +445,19 @@
 						<tr>
 							<th data-i18n="nv_cat">NV cắt</th>
 							<td>
-								<input id="staff_cut" type="text" class="need-clear no-need" />
+								<div class="ac-real-wrapper">
+									<input
+										id="staff_cut"
+										type="text"
+										class="need-clear no-need ac-real"
+										placeholder="Tìm NV cắt..."
+										autocomplete="off" />
+									<div class="ac-real-list" id="acl-staff_cut"></div>
+								</div>
 								<select
 									id="cutting_staff_id"
-									class="no-input save-data need-clear"></select>
+									class="no-input save-data need-clear"
+									style="display: none"></select>
 							</td>
 						</tr>
 						<tr>
@@ -497,33 +512,73 @@
 					</thead>
 					<tbody></tbody>
 				</table>
-				<table id="profile_cut_table">
-					<thead>
-						<tr>
-							<th colspan="5">Profile</th>
-						</tr>
-						<tr>
-							<th>Order</th>
-							<th>Rack</th>
-							<th>OK</th>
-							<th>NG</th>
-						</tr>
-					</thead>
-					<tbody></tbody>
-				</table>
-				<table id="add_profile_cut_table">
-					<thead>
-						<tr>
-							<th>OK</th>
-							<th><input id="profile_cut_ok" type="number" /></th>
-							<th>NG</th>
-							<th><input id="profile_cut_ng" type="number" /></th>
-							<th><button id="add_cut_button">Add</button></th>
-						</tr>
-					</thead>
-				</table>
+				
+			</div>
+
+
+
+
+			<!--  RIGHT RIGHT WRAPPER -->
+<div class="right__right__wrapper">
+	<div id="fp_summary_bar" style="display:flex; gap:12px; margin-bottom:10px; flex-wrap:wrap;">
+    <div class="fp-sum-chip">
+        <span class="fp-sum-label">⏱ Tổng HĐ</span>
+        <span id="fp_total_active" class="fp-sum-val">—</span>
+    </div>
+    <div class="fp-sum-chip">
+        <span class="fp-sum-label">⏸ Gián đoạn</span>
+        <span id="fp_total_stop" class="fp-sum-val">—</span>
+    </div>
+    <div class="fp-sum-chip">
+        <span class="fp-sum-label">📦 Tổng SP</span>
+        <span id="fp_total_pcs" class="fp-sum-val">—</span>
+    </div>
+    <div class="fp-sum-chip ok-cell">
+        <span class="fp-sum-label">✅ OK</span>
+        <input id="fp_ok_input" type="number" min="0" class="fp-sum-input" placeholder="0"/>
+    </div>
+    <div class="fp-sum-chip ng-cell">
+        <span class="fp-sum-label">❌ NG</span>
+        <input id="fp_ng_input" type="number" min="0" class="fp-sum-input" placeholder="0"/>
+    </div>
+    <button id="fp_save_okng" style="padding:4px 12px; background:var(--navy); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:11px;">Lưu OK/NG</button>
+</div>
+
+			 <table id="finished_piece_table" style="width:100%">
+             <thead>
+            <tr>
+                <th colspan="14" data-i18n="finished_pieces">🏷 Số lượng cắt</th>
+            </tr>
+            <tr>
+                <th data-i18n="STT">STT</th>
+				<th data-i18n="rack_cut">Mã số Rack</th>
+				<th data-i18n="batdau_dungmay">Bắt đầu dừng máy</th>
+				<th data-i18n="ketthuc_dungmay">Kết thúc dừng máy</th>
+                <th data-i18n="tgian_dung_may">Thời gian dừng máy</th>
+				<th data-i18n="nguyennhan_dungmay">Nguyên nhân dừng máy</th>
+				<th data-i18n="Loi_xuoc">Vết xước</th>
+				<th data-i18n="Do_cong_X">Cong X</th>
+				<th data-i18n="Do_cong_Y">Cong Y</th>
+				<th data-i18n="Bu_long_A">Bu-lông A</th>
+				<th data-i18n="Bu_long_B">Bu-lông B</th>
+				<th data-i18n="Bu_long_C">Bu-lông C</th>
+				<th data-i18n="Bu_long_D">Bu-lông D</th>
+				<th data-i18n="ghi_chu">Ghi chú</th>
+                
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
 			</div>
 		</div>
+
+<!-- END RIGHT RIGHT WRAPPER -->
+
+		</div>
+
+
+		
+
 
 		<div class="button__wrapper">
 			<button id="save__button" disabled data-i18n="save">Save</button>
@@ -545,9 +600,10 @@
 		<div class="summary__wrapper">
 			<table id="summary__table">
 				<thead>
-					<tr>
-						<th>ID</th>
+					<th>
+						
 						<th data-i18n="ngay_sx">Ngày SX</th>
+						<th data-i18n="loai_hinh">Mục đích SX</th>
 						<th data-i18n="ma_sp">Mã SP</th>
 						<th>Start</th>
 						<th>Finish</th>

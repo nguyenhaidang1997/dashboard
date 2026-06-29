@@ -142,6 +142,21 @@ button {
 	padding: 16px;
 	border: 1px solid var(--bdr);
 }
+.right__right__wrapper {
+	width: 900px;
+	height: auto;
+	border-left: none;
+	display: flex;
+	align-items: stretch;
+	justify-content: flex-start;
+	flex-direction: column;
+	gap: 12px;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: var(--shd);
+	padding: 16px;
+	border: 1px solid var(--bdr);
+}
 
 .button__wrapper {
 	display: flex;
@@ -323,8 +338,8 @@ button {
 }
 
 #select_rack_table tbody {
-	height: 220px;
-	width: 250px;
+	height: 250px;
+	width: 330px;
 	display: block;
 	overflow-y: auto;
 }
@@ -334,26 +349,26 @@ button {
 }
 #select_rack_table tr th:nth-child(2),
 #select_rack_table tr td:nth-child(2) {
-	width: 110px;
+	width: 105px;
 }
 #select_rack_table tr th:nth-child(3),
 #select_rack_table tr td:nth-child(3) {
-	width: 90px;
+	width: 105px;
 }
 #select_rack_table tr th:nth-child(3) input,
 #select_rack_table tr td:nth-child(3) input {
 	padding: 0 4px;
 	margin: 0;
-	width: 76px;
+	width: 90px;
 }
 #select_rack_table tr th:nth-child(4),
 #select_rack_table tr td:nth-child(4) {
-	width: 80px;
+	width: 105px;
 }
 
 #input_rack_table tbody {
 	height: 320px;
-	width: 290px;
+	width: 320px;
 }
 #input_rack_table tr th:nth-child(1),
 #input_rack_table tr td:nth-child(1) {
@@ -372,9 +387,63 @@ button {
 	width: 100px;
 }
 
+/* ═══════════ FINISH PIECES TABKE — giữ nguyên width logic, scroll cao hơn ═══════════ */
+#finished_piece_table tbody {
+	height: 320px;
+	width: 320px;
+}
+#finished_piece_table tr th:nth-child(1),
+#finished_piece_table tr td:nth-child(1) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(2),
+#finished_piece_table tr td:nth-child(2) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(3),
+#finished_piece_table tr td:nth-child(3) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(4),
+#finished_piece_table tr td:nth-child(4) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(5),
+#finished_piece_table tr td:nth-child(5) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(6),
+#finished_piece_table tr td:nth-child(6) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(7),
+#finished_piece_table tr td:nth-child(7) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(8),
+#finished_piece_table tr td:nth-child(8) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(9),
+#finished_piece_table tr td:nth-child(9) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(10),
+#finished_piece_table tr td:nth-child(10) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(11),
+#finished_piece_table tr td:nth-child(11) {
+	width: 50px;
+}
+#finished_piece_table tr th:nth-child(12),
+#finished_piece_table tr td:nth-child(12) {
+	width: 50px;
+}
+
 #output_rack_table tbody {
-	height: 145px;
-	width: 260px;
+	height: 300px;
+	width: 300px;
 }
 #output_rack_table tr th:nth-child(1),
 #output_rack_table tr td:nth-child(1) {
@@ -394,8 +463,8 @@ button {
 }
 
 #profile_cut_table tbody {
-	height: 280px;
-	width: 250px;
+	height: 300px;
+	width: 320px;
 }
 #profile_cut_table tr th:nth-child(1),
 #profile_cut_table tr td:nth-child(1) {
@@ -426,7 +495,7 @@ button {
 
 #add_profile_cut_table tbody {
 	height: auto;
-	width: 250px;
+	width: 220px;
 }
 #add_profile_cut_table tr th:nth-child(1),
 #add_profile_cut_table tr td:nth-child(1) {
@@ -434,7 +503,7 @@ button {
 }
 #add_profile_cut_table tr th:nth-child(2),
 #add_profile_cut_table tr td:nth-child(2) {
-	width: 68px;
+	width: 63px;
 }
 #add_profile_cut_table tr th:nth-child(2) input,
 #add_profile_cut_table tr td:nth-child(2) input {
@@ -446,11 +515,11 @@ button {
 }
 #add_profile_cut_table tr th:nth-child(4),
 #add_profile_cut_table tr td:nth-child(4) {
-	width: 68px;
+	width: 63px;
 }
 #add_profile_cut_table tr th:nth-child(4) input,
 #add_profile_cut_table tr td:nth-child(4) input {
-	width: 62px;
+	width: 54px;
 }
 #add_profile_cut_table tr th:nth-child(5),
 #add_profile_cut_table tr td:nth-child(5) {

@@ -125,7 +125,7 @@ footer {
 	display: flex;
 	flex: 1;
 	flex-direction: row;
-	flex-wrap: wrap;
+	flex-wrap: nowrap !important;
 	font-size: 12px;
 	padding: 16px;
 	text-align: center;
@@ -561,7 +561,7 @@ select:focus {
 	z-index: 200;
 	min-width: 100%;
 	width: max-content;
-	max-width: 400px;
+	max-width: 1000px;
 }
 .ac-real-item {
 	padding: 7px 12px;
@@ -630,4 +630,124 @@ select:focus {
 #press_options_table thead th:nth-child(3),
 #press_options_table tbody td:nth-child(3) {
 	width: 25%;
+}
+#acl-staff_cut {
+	min-width: 300px;
+	max-height: 200px !important;
+}
+#input_table_5 {
+	overflow: visible !important;
+}
+
+#input_table_5 thead,
+#input_table_5 tbody {
+	overflow: visible !important;
+}
+
+#press_options_table,
+#select_rack_table {
+	width: 100% !important;
+}
+
+#press_options_wrapper,
+#select_rack_table {
+	min-width: 0;
+	box-sizing: border-box;
+}
+#press_options_wrapper,
+#select_rack_table {
+	width: 100% !important;
+	box-sizing: border-box;
+}
+
+#press_options_table,
+#select_rack_table table {
+	width: 100% !important;
+	table-layout: fixed;
+}
+
+#finished_piece_table {
+	table-layout: auto;
+	width: 100%;
+}
+
+#finished_piece_table thead th {
+	white-space: wrap;
+	padding: 3px 6px;
+	font-size: 12px;
+}
+
+#finished_piece_table tbody td {
+	padding: 2px 4px;
+	font-size: 10px;
+	min-width: 36px;
+}
+css#finished_piece_table thead,
+#finished_piece_table tbody {
+	display: table-header-group !important; /* thead */
+}
+
+/* Hoặc đơn giản hơn — bỏ display block */
+#finished_piece_table thead,
+#finished_piece_table tbody {
+	display: revert !important;
+}
+
+/* Scroll nằm ở wrapper cha */
+.right__right__wrapper {
+	overflow-x: auto;
+}
+
+.right__right__wrapper {
+	max-height: 80vh;
+	overflow-y: auto;
+}
+
+#finished_piece_table tbody {
+	max-height: 60vh;
+	overflow-y: auto;
+	display: block;
+}
+
+#finished_piece_table thead {
+	display: table;
+	width: 100%;
+}
+
+#finished_piece_table td {
+	border: 1px solid var(--bdr);
+	min-width: 60px;
+	height: 24px;
+}
+
+#finished_piece_table th {
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+fp-sum-chip {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: #f8fafc;
+	border: 1px solid var(--bdr);
+	border-radius: 10px;
+	padding: 6px 10px;
+	min-width: 120px;
+}
+.fp-sum-label {
+	font-size: 18px;
+	color: #6b7280;
+}
+.fp-sum-val {
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--navy);
+}
+.fp-sum-input {
+	width: 72px;
+	text-align: center;
+	font-size: 18px;
+	font-weight: 700;
+	border: none;
+	background: transparent;
 }
