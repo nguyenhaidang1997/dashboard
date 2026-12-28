@@ -1,7 +1,8 @@
 /* ════════════════════════════════════════════════
-   DailyReport/css/index.css — v3.0
-   Full-page, fix label/input alignment, spacing rộng hơn
-   Giữ NGUYÊN mọi nth-child width logic JS phụ thuộc
+   DailyReport/css/index.css — v8.0 CLEAN
+   - Fix autocomplete dropdown: position:fixed, JS tự tính tọa độ
+   - Xóa rule .mid__wrapper .ac-real-list override thừa
+   - Giữ nguyên tất cả fix 1-7 trước đó
 ════════════════════════════════════════════════ */
 
 body {
@@ -62,7 +63,7 @@ button {
 	padding: 3px 8px;
 }
 
-/* ═══════════ PAGE LAYOUT — Card-based, rộng hơn ═══════════ */
+/* ═══════════ PAGE LAYOUT ═══════════ */
 .main__wrapper {
 	padding: 12px;
 	height: auto;
@@ -77,7 +78,8 @@ button {
 }
 
 .left__wrapper {
-	width: 360px;
+	width: auto;
+	flex: 0 0 380px;
 	height: auto;
 	display: flex;
 	flex-direction: row;
@@ -141,6 +143,7 @@ button {
 	box-shadow: var(--shd);
 	padding: 16px;
 	border: 1px solid var(--bdr);
+	overflow: visible;
 }
 .right__right__wrapper {
 	width: 1000px;
@@ -201,9 +204,7 @@ button {
 	letter-spacing: 0.3px;
 }
 
-/* ═══════════ FIX: label/input misalignment ═══════════
-   Nguyên nhân gốc: <th> không có display:flex giống <td>
-   nên label và input lệch baseline khi <td> cao hơn <th> */
+/* ═══════════ FIX: label/input misalignment ═══════════ */
 #input_table_1 tr,
 #input_table_2 tr,
 #input_table_3 tr,
@@ -245,7 +246,16 @@ button {
 }
 
 #input_table_1 tr th:nth-child(1),
-#input_table_1 tr td:nth-child(1),
+#input_table_1 tr td:nth-child(1) {
+	width: 110px;
+	flex-shrink: 0;
+}
+#input_table_1 tr th:nth-child(2),
+#input_table_1 tr td:nth-child(2) {
+	flex: 1;
+	width: auto;
+}
+
 #input_table_2 tr th:nth-child(1),
 #input_table_2 tr td:nth-child(1),
 #input_table_3 tr th:nth-child(1),
@@ -257,8 +267,6 @@ button {
 	width: 120px;
 	flex-shrink: 0;
 }
-#input_table_1 tr th:nth-child(2),
-#input_table_1 tr td:nth-child(2),
 #input_table_2 tr th:nth-child(2),
 #input_table_2 tr td:nth-child(2),
 #input_table_3 tr th:nth-child(2),
@@ -277,9 +285,7 @@ button {
 	width: initial;
 	margin: 0;
 }
-#file-upload__input {
-	display: none;
-}
+#file-upload__input { display: none; }
 #file-upload__input + label {
 	background-color: white;
 	display: inline-block;
@@ -291,16 +297,9 @@ button {
 	padding: 6px 9px;
 	font-size: 12px;
 }
-#press-direction_file {
-	display: none;
-}
-#press-direction-date__select {
-	display: none;
-}
-
-#file_upload {
-	display: none;
-}
+#press-direction_file { display: none; }
+#press-direction-date__select { display: none; }
+#file_upload { display: none; }
 #file_upload + label {
 	background-color: white;
 	cursor: pointer;
@@ -319,173 +318,151 @@ button {
 	margin: 0;
 	padding: 5px 12px;
 }
-#add_rack__button {
-	width: auto;
-}
-#start-term,
-#end-term {
-	width: 118px;
-}
+#add_rack__button { width: auto; }
+#start-term, #end-term { width: 118px; }
 #select_ordersheet {
 	padding: 5px 10px;
 	margin: 0;
 	width: auto;
 }
 
-/* ═══════════ TABLES — giữ nguyên width logic, scroll cao hơn ═══════════ */
+/* ═══════════ TABLES — left wrapper ═══════════ */
 .left__wrapper tbody {
 	overflow-y: unset;
 }
 
-#select_rack_table tbody {
-	height: 250px;
-	width: 330px;
+/* ── FIX 1: press_options + select_rack layout đều ── */
+#press_options_wrapper {
+	display: flex;
+	flex-direction: row;
+	gap: 8px;
+	width: 100%;
+	align-items: flex-start;
+}
+#press_options_table {
+	flex: 1;
+	min-width: 160px;
+	table-layout: fixed;
+	border-collapse: collapse;
+	width: 100%;
+}
+#press_options_table thead,
+#press_options_table tbody {
 	display: block;
+	width: 100%;
+}
+#press_options_table tbody {
+	height: 160px;
 	overflow-y: auto;
 }
-#select_rack_table tr th:nth-child(1),
-#select_rack_table tr td:nth-child(1) {
+#press_options_table tr {
+	display: table;
+	table-layout: fixed;
+	width: 100%;
+}
+#press_options_table th,
+#press_options_table td {
+	display: table-cell;
+	text-align: center;
+	font-size: 11px;
+	padding: 3px 4px;
+	width: 33.3%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	box-sizing: border-box;
+}
+
+#rack_select_panel {
+	flex: 1;
+	min-width: 160px;
 	display: none;
 }
+#rack_select_panel.visible {
+	display: flex;
+	flex-direction: column;
+}
+#select_rack_table {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+}
+#select_rack_table thead,
+#select_rack_table tbody {
+	display: block;
+	width: 100%;
+}
+#select_rack_table tbody {
+	height: 160px;
+	overflow-y: auto;
+}
+#select_rack_table tr {
+	display: table;
+	table-layout: fixed;
+	width: 100%;
+}
+#select_rack_table tr th:nth-child(1),
+#select_rack_table tr td:nth-child(1) { display: none; }
+#select_rack_table th,
+#select_rack_table td {
+	display: table-cell;
+	text-align: center;
+	font-size: 11px;
+	padding: 3px 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	box-sizing: border-box;
+}
 #select_rack_table tr th:nth-child(2),
-#select_rack_table tr td:nth-child(2) {
-	width: 105px;
-}
+#select_rack_table tr td:nth-child(2) { width: 35%; }
 #select_rack_table tr th:nth-child(3),
-#select_rack_table tr td:nth-child(3) {
-	width: 105px;
-}
+#select_rack_table tr td:nth-child(3) { width: 35%; }
 #select_rack_table tr th:nth-child(3) input,
 #select_rack_table tr td:nth-child(3) input {
 	padding: 0 4px;
 	margin: 0;
-	width: 90px;
+	width: 90%;
 }
 #select_rack_table tr th:nth-child(4),
-#select_rack_table tr td:nth-child(4) {
-	width: 105px;
-}
+#select_rack_table tr td:nth-child(4) { width: 30%; }
 
-#input_rack_table tbody {
-	height: 280px;
-	width: 280px;
-}
+/* input_rack_table */
+#input_rack_table tbody { height: 280px; width: 280px; }
 #input_rack_table tr th:nth-child(1),
-#input_rack_table tr td:nth-child(1) {
-	display: none;
-}
+#input_rack_table tr td:nth-child(1) { display: none; }
 #input_rack_table tr th:nth-child(2),
-#input_rack_table tr td:nth-child(2) {
-	width: 120px;
-}
+#input_rack_table tr td:nth-child(2) { width: 120px; }
 #input_rack_table tr th:nth-child(3),
-#input_rack_table tr td:nth-child(3) {
-	width: 80px;
-}
+#input_rack_table tr td:nth-child(3) { width: 80px; }
 #input_rack_table tr th:nth-child(4),
-#input_rack_table tr td:nth-child(4) {
-	width: 80px;
-}
+#input_rack_table tr td:nth-child(4) { width: 80px; }
 
-/* ═══════════ FINISH PIECES TABKE — giữ nguyên width logic, scroll cao hơn ═══════════ */
-#finished_piece_table tbody {
-	height: 320px;
-	width: 800px;
-}
-#finished_piece_table tr th:nth-child(1),
-#finished_piece_table tr td:nth-child(1) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(2),
-#finished_piece_table tr td:nth-child(2) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(3),
-#finished_piece_table tr td:nth-child(3) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(4),
-#finished_piece_table tr td:nth-child(4) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(5),
-#finished_piece_table tr td:nth-child(5) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(6),
-#finished_piece_table tr td:nth-child(6) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(7),
-#finished_piece_table tr td:nth-child(7) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(8),
-#finished_piece_table tr td:nth-child(8) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(9),
-#finished_piece_table tr td:nth-child(9) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(10),
-#finished_piece_table tr td:nth-child(10) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(11),
-#finished_piece_table tr td:nth-child(11) {
-	width: 50px;
-}
-#finished_piece_table tr th:nth-child(12),
-#finished_piece_table tr td:nth-child(12) {
-	width: 50px;
-}
+/* Fix 7: rack mới vs rack cũ */
+#input_rack_table tbody tr.new-rack { background-color: #f0fdf4; }
+#input_rack_table tbody tr:not(.new-rack) { opacity: 0.7; }
 
-#output_rack_table tbody {
-	height: 300px;
-	width: 300px;
-}
+#output_rack_table tbody { height: 300px; width: 300px; }
 #output_rack_table tr th:nth-child(1),
-#output_rack_table tr td:nth-child(1) {
-	display: none;
-}
+#output_rack_table tr td:nth-child(1) { display: none; }
 #output_rack_table tr th:nth-child(2),
-#output_rack_table tr td:nth-child(2) {
-	width: 100px;
-}
+#output_rack_table tr td:nth-child(2) { width: 100px; }
 #output_rack_table tr th:nth-child(3),
-#output_rack_table tr td:nth-child(3) {
-	width: 80px;
-}
+#output_rack_table tr td:nth-child(3) { width: 80px; }
 #output_rack_table tr th:nth-child(4),
-#output_rack_table tr td:nth-child(4) {
-	width: 60px;
-}
+#output_rack_table tr td:nth-child(4) { width: 60px; }
 
-#profile_cut_table tbody {
-	height: 300px;
-	width: 320px;
-}
+#profile_cut_table tbody { height: 300px; width: 320px; }
 #profile_cut_table tr th:nth-child(1),
-#profile_cut_table tr td:nth-child(1) {
-	width: 108px;
-}
+#profile_cut_table tr td:nth-child(1) { width: 108px; }
 #profile_cut_table tr th:nth-child(2),
-#profile_cut_table tr td:nth-child(2) {
-	width: 72px;
-}
+#profile_cut_table tr td:nth-child(2) { width: 72px; }
 #profile_cut_table tr th:nth-child(3),
-#profile_cut_table tr td:nth-child(3) {
-	width: 72px;
-}
+#profile_cut_table tr td:nth-child(3) { width: 72px; }
 #profile_cut_table tr th:nth-child(4),
-#profile_cut_table tr td:nth-child(4) {
-	width: 72px;
-}
+#profile_cut_table tr td:nth-child(4) { width: 72px; }
 #profile_cut_table tr th:nth-child(5),
-#profile_cut_table tr td:nth-child(5) {
-	width: 72px;
-}
+#profile_cut_table tr td:nth-child(5) { width: 72px; }
 #profile_cut_table tr td:nth-child(3) input,
 #profile_cut_table tr td:nth-child(4) input {
 	width: 50px;
@@ -493,114 +470,173 @@ button {
 	margin: 0;
 }
 
-#add_profile_cut_table tbody {
-	height: auto;
-	width: 220px;
-}
+#add_profile_cut_table tbody { height: auto; width: 220px; }
 #add_profile_cut_table tr th:nth-child(1),
-#add_profile_cut_table tr td:nth-child(1) {
-	width: 34px;
-}
+#add_profile_cut_table tr td:nth-child(1) { width: 34px; }
 #add_profile_cut_table tr th:nth-child(2),
-#add_profile_cut_table tr td:nth-child(2) {
-	width: 63px;
-}
+#add_profile_cut_table tr td:nth-child(2) { width: 63px; }
 #add_profile_cut_table tr th:nth-child(2) input,
-#add_profile_cut_table tr td:nth-child(2) input {
-	width: 62px;
-}
+#add_profile_cut_table tr td:nth-child(2) input { width: 62px; }
 #add_profile_cut_table tr th:nth-child(3),
-#add_profile_cut_table tr td:nth-child(3) {
-	width: 34px;
-}
+#add_profile_cut_table tr td:nth-child(3) { width: 34px; }
 #add_profile_cut_table tr th:nth-child(4),
-#add_profile_cut_table tr td:nth-child(4) {
-	width: 63px;
-}
+#add_profile_cut_table tr td:nth-child(4) { width: 63px; }
 #add_profile_cut_table tr th:nth-child(4) input,
-#add_profile_cut_table tr td:nth-child(4) input {
-	width: 54px;
-}
+#add_profile_cut_table tr td:nth-child(4) input { width: 54px; }
 #add_profile_cut_table tr th:nth-child(5),
-#add_profile_cut_table tr td:nth-child(5) {
-	width: 34px;
-}
+#add_profile_cut_table tr td:nth-child(5) { width: 34px; }
 
-#add_cut_button {
-	width: auto;
-	margin: 0;
-	padding: 5px 10px;
-}
+#add_cut_button { width: auto; margin: 0; padding: 5px 10px; }
 
-/* ═══ SUMMARY TABLE — mở rộng, scroll dọc cao hơn ═══ */
-#summary__table tr.no-display {
-	display: none;
+/* ═══════════ fp_summary_bar ═══════════ */
+#fp_summary_bar {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-top: 8px;
 }
+.fp-sum-row { display: flex; flex-direction: column; gap: 6px; }
+.fp-sum-chip {
+	background: #f8fafc;
+	border: 1px solid var(--bdr);
+	border-radius: 8px;
+	padding: 6px 10px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 6px;
+}
+.fp-sum-label { font-size: 12px; color: var(--t3); font-weight: 600; white-space: nowrap; }
+.fp-sum-val { font-size: 18px; font-weight: 700; color: var(--navy); font-family: var(--mono); }
+.fp-sum-ok { background: #faf6f6; border-color: #04fc32; }
+.fp-sum-ng { background: #faf6f6; border-color: #e9180d; }
+.fp-sum-input {
+	width: 60px !important;
+	font-size: 18px;
+	font-weight: 700;
+	text-align: center;
+	border: 1px solid var(--bdr) !important;
+	border-radius: 6px;
+}
+#fp_save_okng { grid-column: 1 / -1; width: 100%; margin-top: 4px; }
+
+/* ═══════════ FINISHED_PIECE_TABLE + SUMMARY TABLE ═══════════ */
+#finished_piece_table,
 #summary__table {
-	width: 100%;
+	display: table;
+	table-layout: fixed;
+	border-collapse: collapse;
+	width: max-content;
+	min-width: 100%;
 }
-#summary__table tbody {
-	height: 320px;
+#finished_piece_table thead,
+#summary__table thead { display: table-header-group; }
+#finished_piece_table tbody,
+#summary__table tbody { display: table-row-group; }
+#finished_piece_table tr,
+#summary__table tr { display: table-row; }
+#finished_piece_table th,
+#finished_piece_table td,
+#summary__table th,
+#summary__table td { display: table-cell; }
+
+/* FIX 3: time picker không bị clip */
+#finished_piece_table td {
+	overflow: visible;
+	position: relative;
 }
-#summary__table th {
-	padding: 6px;
+#finished_piece_table th,
+#finished_piece_table td {
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	box-sizing: border-box;
 }
+
+/* Width cột finished_piece_table (14 cột) */
+#finished_piece_table th:nth-child(1), #finished_piece_table td:nth-child(1) { width: 50px; }
+#finished_piece_table th:nth-child(2), #finished_piece_table td:nth-child(2) { width: 70px; }
+#finished_piece_table th:nth-child(3), #finished_piece_table td:nth-child(3) { width: 90px; }
+#finished_piece_table th:nth-child(4), #finished_piece_table td:nth-child(4) { width: 90px; }
+#finished_piece_table th:nth-child(5), #finished_piece_table td:nth-child(5) { width: 90px; }
+#finished_piece_table th:nth-child(6), #finished_piece_table td:nth-child(6) { width: 130px; }
+#finished_piece_table th:nth-child(7), #finished_piece_table td:nth-child(7) { width: 70px; }
+#finished_piece_table th:nth-child(8), #finished_piece_table td:nth-child(8) { width: 60px; }
+#finished_piece_table th:nth-child(9), #finished_piece_table td:nth-child(9) { width: 60px; }
+#finished_piece_table th:nth-child(10), #finished_piece_table td:nth-child(10) { width: 70px; }
+#finished_piece_table th:nth-child(11), #finished_piece_table td:nth-child(11) { width: 70px; }
+#finished_piece_table th:nth-child(12), #finished_piece_table td:nth-child(12) { width: 70px; }
+#finished_piece_table th:nth-child(13), #finished_piece_table td:nth-child(13) { width: 70px; }
+#finished_piece_table th:nth-child(14), #finished_piece_table td:nth-child(14) { width: 130px; }
+
+.fp-preview-row td { color: #94a3b8; font-style: italic; cursor: not-allowed; }
+
+/* FIX 4: ẩn cột ID thừa summary */
 #summary__table tr th:nth-child(1),
-#summary__table tr td:nth-child(1) {
-	display: none;
+#summary__table tr td:nth-child(1) { display: none !important; }
+#summary__table tr.no-display { display: none; }
+#summary__table th { padding: 6px; }
+#summary__table tr th:nth-child(2), #summary__table tr td:nth-child(2) { width: 10%; text-align: center; }
+#summary__table tr th:nth-child(3), #summary__table tr td:nth-child(3) { width: 15%; text-align: center; }
+#summary__table tr th:nth-child(4), #summary__table tr td:nth-child(4),
+#summary__table tr th:nth-child(5), #summary__table tr td:nth-child(5) { width: 7%; text-align: center; }
+#summary__table tr th:nth-child(6), #summary__table tr td:nth-child(6),
+#summary__table tr th:nth-child(7), #summary__table tr td:nth-child(7) { width: 11%; text-align: center; }
+#summary__table tr th:nth-child(8), #summary__table tr td:nth-child(8) { width: 12%; text-align: center; }
+#summary__table tr th:nth-child(9), #summary__table tr td:nth-child(9) {
+	width: 8%; text-align: center; color: var(--grn); font-weight: 700;
 }
-#summary__table tr th:nth-child(2),
-#summary__table tr td:nth-child(2) {
-	width: 11%;
-	text-align: center;
+#summary__table tr th:nth-child(10), #summary__table tr td:nth-child(10) {
+	width: 8%; text-align: center; color: var(--red); font-weight: 700;
 }
-#summary__table tr th:nth-child(3),
-#summary__table tr td:nth-child(3) {
-	width: 15%;
-	text-align: center;
+#summary__table tr th:nth-child(11), #summary__table tr td:nth-child(11) {
+	width: 9%; text-align: center; font-weight: 700;
 }
-#summary__table tr th:nth-child(4),
-#summary__table tr td:nth-child(4),
-#summary__table tr th:nth-child(5),
-#summary__table tr td:nth-child(5) {
-	width: 7%;
-	text-align: center;
+#summary__table tr th:nth-child(12), #summary__table tr td:nth-child(12) {
+	width: 60px; min-width: 60px;
 }
-#summary__table tr th:nth-child(6),
-#summary__table tr td:nth-child(6),
-#summary__table tr th:nth-child(7),
-#summary__table tr td:nth-child(7) {
-	width: 11%;
-	text-align: center;
+
+/* Scroll wrapper */
+.fp-table-scroll-wrapper,
+.summary-table-scroll-wrapper {
+	overflow: auto;
+	max-height: 380px;
+	width: 100%;
+	border: 1px solid var(--bdr);
+	border-radius: 8px;
 }
-/* NEW columns: staff_name, total_ok, total_ng, total_qty, action */
-#summary__table tr th:nth-child(8),
-#summary__table tr td:nth-child(8) {
-	width: 12%;
-	text-align: center;
+
+/* Sticky header */
+#finished_piece_table thead th,
+#summary__table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background-color: var(--navy);
 }
-#summary__table tr th:nth-child(9),
-#summary__table tr td:nth-child(9) {
-	width: 8%;
-	text-align: center;
-	color: var(--grn);
-	font-weight: 700;
+
+/* ── FIX 2: Autocomplete dropdown ──
+   CSS chỉ set style, KHÔNG set position (JS tự set fixed + tọa độ)
+   Không override bằng bất kỳ rule nào khác */
+.ac-real-list {
+	z-index: 9999;
+	max-height: 200px;
+	overflow-y: auto;
+	background: #fff;
+	border: 1px solid var(--bdr);
+	border-radius: 6px;
+	box-shadow: var(--shd);
+	min-width: 180px;
 }
-#summary__table tr th:nth-child(10),
-#summary__table tr td:nth-child(10) {
-	width: 8%;
-	text-align: center;
-	color: var(--red);
-	font-weight: 700;
+.ac-real-item {
+	padding: 6px 10px;
+	cursor: pointer;
+	font-size: 12px;
+	white-space: nowrap;
 }
-#summary__table tr th:nth-child(11),
-#summary__table tr td:nth-child(11) {
-	width: 9%;
-	text-align: center;
-	font-weight: 700;
+.ac-real-item:hover {
+	background: var(--blue-l);
 }
-#summary__table tr th:nth-child(12),
-#summary__table tr td:nth-child(12) {
-	width: 60px;
-	min-width: 60px;
+.ac-real-empty {
+	color: #9aa3b0;
+	cursor: default;
 }
