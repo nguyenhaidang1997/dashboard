@@ -37,7 +37,7 @@ if ($pieceStartOrder <= 0) {
     $pieceStartOrder = (int)$stmtMax->fetch(PDO::FETCH_ASSOC)['max_order'];
 }
 
-$currentOrder = $pieceStartOrder;
+$currentOrder = $pieceStartOrder-1;
 
 try {
     $dbh->getInstance()->beginTransaction();
